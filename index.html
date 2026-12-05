@@ -132,7 +132,7 @@
     </h1>
 
     <div class="updated">
-        Last updated: 4 September 2026
+        Last updated: 5 December 2026
     </div>
 
     <div class="intro">
@@ -164,6 +164,7 @@
             <li>Display your current position and completed route on a map.</li>
             <li>Identify roads and road sections you have driven.</li>
             <li>Calculate road discoveries, progress, XP and achievements.</li>
+            <li>Detect Barn Find discoveries and nearby undiscovered Barn Finds during a recorded drive.</li>
         </ul>
 
         <p>
@@ -173,9 +174,73 @@
         </p>
 
         <p class="highlight">
-            Location tracking stops when you end the drive.
+            Continuous drive location recording stops when you end the drive.
         </p>
 
+        <p>
+            Outside an active drive, the app may request your current location
+            for a feature you use, such as sorting Barn Finds by distance.
+            This does not start a recorded drive.
+        </p>
+
+    </section>
+
+    <section id="smart-drive-reminder">
+        <h2>Smart Drive Reminder (Android)</h2>
+
+        <p>
+            Smart Drive Reminder is an optional feature that uses the Google Play
+            services Activity Recognition API to detect transitions into and out of
+            vehicle travel. It may receive these activity events even when Drive
+            Unlocked is not visible or your screen is locked. It may also detect
+            travel when you are a passenger or using public transport.
+        </p>
+        <p>
+            The feature is off by default. Enabling it requires your consent and
+            applicable physical activity and notification permissions. If vehicle
+            travel is detected and you are not already recording a drive, the app
+            may display a local reminder to start recording when it is safe to do so.
+            Reminders are limited to one per hour.
+        </p>
+        <p>
+            The reminder does not start a drive automatically or continuously
+            monitor GPS to detect vehicle travel. Drive Unlocked uses the activity
+            transition locally to decide whether to show a reminder. It stores your
+            reminder preference and the time of the last reminder on your device
+            to manage the feature and its frequency. The reminder feature does not
+            send activity transition records to Drive Unlocked's leaderboard servers
+            or maintain a separate activity history.
+        </p>
+        <p>
+            We do not use activity recognition for health monitoring, fitness tracking,
+            medical assessment or exercise analysis. The feature is provided through
+            Google Play services; Google's own handling of information is described
+            in the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.
+        </p>
+        <p>
+            You can turn Smart Drive Reminder off at any time in Drive Unlocked's
+            Settings or revoke physical activity permission in Android's device settings.
+            Turning it off stops reminder delivery; the app also requests removal of
+            its activity transition registration. The feature is not available on iOS
+            in version 1.1.0.
+        </p>
+    </section>
+
+    <section id="notifications">
+        <h2>Notifications and Barn Finds</h2>
+        <p>
+            Drive Unlocked can display notifications about active drive recording,
+            newly discovered Barn Finds and nearby undiscovered Barn Finds during a
+            recorded drive. Android also supports optional Smart Drive Reminders.
+            These alerts are generated on your device; the reminder does not require
+            a remote push-notification service.
+        </p>
+        <p>
+            Notification preferences are stored locally. You can manage supported
+            optional alerts in the app's Settings and control notification permissions,
+            sounds and visibility in your device settings. Android may require a
+            foreground-service notification during active drive recording.
+        </p>
     </section>
 
     <section>
@@ -205,10 +270,28 @@
         </p>
 
         <p>
-            Drive Unlocked does not currently require you to
-            create an account.
+            You do not need to create an online account to record drives
+            or use the local exploration features.
         </p>
 
+    </section>
+
+    <section id="leaderboards">
+        <h2>Optional online account and leaderboards</h2>
+        <p>
+            If you choose a username and join the global leaderboards, Drive Unlocked
+            uses an online account supported by Supabase. The service stores an account
+            identifier, your chosen username, Explorer XP and Barn Find collection
+            statistics to associate your progress with your account and provide rankings.
+            Your leaderboard username and ranking statistics may be visible to other users.
+        </p>
+        <p>
+            Supabase provides backend and authentication services for these features.
+            For information about the provider, see the
+            <a href="https://supabase.com/privacy">Supabase Privacy Policy</a>.
+            You can request deletion of your online account and associated records
+            using the contact details and deletion procedure below.
+        </p>
     </section>
 
     <section>
@@ -287,6 +370,20 @@
 
     </section>
 
+    <section id="map-data">
+        <h2>OpenStreetMap road data and licensing</h2>
+        <p>
+            The Barn Finds expansion uses road-location data derived from OpenStreetMap.
+            &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>.
+            The identified expansion dataset is made available under the
+            <a href="https://opendatacommons.org/licenses/odbl/1-0/">Open Database License (ODbL) 1.0</a>.
+        </p>
+        <p>
+            <a href="barn-find-road-data.html">Road-location dataset, download and licence information</a>.
+            This download reveals virtual collectible locations but does not contain personal driving records.
+        </p>
+    </section>
+
     <section>
 
         <h2>
@@ -305,7 +402,9 @@
             <li>Road discovery.</li>
             <li>Distance calculation.</li>
             <li>XP and level progression.</li>
-            <li>Achievements.</li>
+            <li>Achievements and Barn Find collections.</li>
+            <li>Optional notifications and vehicle-travel reminders.</li>
+            <li>Online rankings for users who choose to join the leaderboards.</li>
         </ul>
 
         <p>
@@ -342,6 +441,29 @@
             the practices of those service providers.
         </p>
 
+        <p>
+            Local preferences and the last reminder timestamp are retained in
+            the app's local storage and can be removed by clearing the app's data
+            or uninstalling it. Device backups may retain copies separately.
+        </p>
+        <p>
+            Online account and leaderboard records are stored separately from local
+            drives. Uninstalling the app does not itself request deletion of the
+            online account. To request deletion, use the
+            <a href="support.html#delete-account">account deletion instructions</a>
+            or email <a href="mailto:joesiff17@outlook.com?subject=Drive%20Unlocked%20Account%20Deletion%20Request">support</a>.
+            Include your username; we may request additional verification of ownership.
+            Once verified, we will process deletion of the online account and associated
+            leaderboard records. We will explain any information that must be retained
+            for legal or security reasons and the applicable retention period.
+        </p>
+        <p>
+            Depending on applicable law, you may have rights to access, correct,
+            delete or restrict use of your personal information, object to certain
+            processing or request a portable copy. You may contact us to exercise
+            these rights or raise a privacy concern with your local data protection authority.
+        </p>
+
     </section>
 
     <section>
@@ -357,7 +479,8 @@
         <ul>
             <li>
                 <strong>Precise location</strong> —
-                used to record drives and identify roads travelled.
+                used to record drives, identify roads travelled, detect Barn Finds
+                and provide location-based sorting where requested.
             </li>
 
             <li>
@@ -368,8 +491,13 @@
 
             <li>
                 <strong>Notifications</strong> —
-                where supported or required by Android, used to
-                display information about an active drive.
+                used for active drive status, Barn Find alerts and optional
+                Smart Drive Reminders where supported.
+            </li>
+            <li>
+                <strong>Physical activity / activity recognition (Android)</strong> —
+                used for optional background vehicle-travel detection when
+                Smart Drive Reminder is enabled. It is not used to track health or fitness.
             </li>
         </ul>
 
@@ -446,6 +574,8 @@
             or this Privacy Policy, you can contact the developer
             directly.
         </p>
+
+        <p>For further help, visit <a href="support.html">Drive Unlocked Support</a>.</p>
 
         <div class="contact">
 
